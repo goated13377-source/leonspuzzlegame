@@ -1,0 +1,141 @@
+/* Reset and Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    /* Clean, simple font */
+    background-color: #f0f2f5;
+    /* Light gray background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Game Container */
+.game-container {
+    text-align: center;
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+/* Level Indicator */
+.level-indicator {
+    margin-bottom: 20px;
+    color: #555;
+    font-size: 1.2rem;
+}
+
+/* Button Group */
+.btn-group {
+    display: flex;
+    gap: 10px;
+}
+
+#next-level-btn {
+    background-color: #28a745;
+    /* Green for success */
+}
+
+#next-level-btn:hover {
+    background-color: #218838;
+}
+
+/* Game Board - The Grid */
+.game-board {
+    display: grid;
+    gap: 10px;
+    /* Grid layout */
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(4, 1fr);
+    /* 4 columns for 16 cards */
+    width: 100%;
+    max-width: 400px;
+    /* Limit width */
+    margin: 0 auto 1.5rem;
+    /* Center the grid */
+}
+
+/* Card Styles */
+.card {
+    background-color: #fff;
+    height: 80px;
+    /* Fixed height for cards */
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    cursor: pointer;
+    border: 2px solid #ddd;
+
+    /* We will use this later for the flip effect */
+    transition: transform 0.3s ease, background-color 0.3s;
+
+    /* HIDE the emoji by default */
+    color: transparent;
+    background-color: #333;
+    /* Dark back of card */
+}
+
+.card:hover {
+    transform: scale(1.05);
+    /* Slight zoom on hover */
+    border-color: #007bff;
+}
+
+/* When the card is flipped, show the emoji and white background */
+.card.flipped {
+    background-color: #fff;
+    color: black;
+    transform: rotateY(180deg);
+}
+
+/* When the card is matched, we might change style too */
+.card.matched {
+    background-color: #d4edda;
+    color: black;
+    border-color: #28a745;
+    cursor: default;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    /* Slight zoom on hover */
+    border-color: #007bff;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+button {
+    padding: 8px 16px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
